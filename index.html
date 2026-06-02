@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Pibble 🎀 Pastelería Canina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pink-coquette: #FFD1DC;
+            --pink-dark: #FF94A8;
+            --pink-light: #FFF0F5;
+            --cream: #FFFDF9;
+            --text-color: #6D4C41;
+            --accent-soft: #E8D3FF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--pink-light);
+            background-image: radial-gradient(#FFD1DC 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--pink-dark);
+        }
+
+        /* --- HEADER & HERO --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px dashed var(--pink-coquette);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container h1 {
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 0px #fff, 4px 4px 0px var(--pink-coquette);
+            display: inline-block;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #8D6E63;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        /* --- PROMO BANNER --- */
+        .promo-banner {
+            background-color: var(--accent-soft);
+            border: 2px dashed #B39DDB;
+            border-radius: 20px;
+            padding: 15px;
+            max-width: 800px;
+            margin: 30px auto;
+            text-align: center;
+            box-shadow: 0 8px 0px rgba(179, 157, 219, 0.3);
+            position: relative;
+            transform: rotate(-1deg);
+            transition: transform 0.3s ease;
+        }
+
+        .promo-banner:hover {
+            transform: rotate(1deg) scale(1.02);
+        }
+
+        .promo-badge {
+            background: var(--pink-dark);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 5px;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* --- MAIN CONTENT & GRID --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .menu-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .cake-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* --- CAKE CARD (COQUETTE STYLE) --- */
+        .cake-card {
+            background: var(--cream);
+            border: 3px solid var(--pink-coquette);
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 0px var(--pink-coquette);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cake-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 0px var(--pink-dark);
+            border-color: var(--pink-dark);
+        }
+
+        .cake-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .cake-card:hover .cake-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .cake-card::before {
+            content: '🎀';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .cake-name {
+            font-size: 1.5rem;
+            margin: 10px 0;
+            color: #5D4037;
+        }
+
+        .ingredients {
+            background: rgba(255, 209, 220, 0.3);
+            padding: 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            margin: 12px 0;
+            line-height: 1.4;
+        }
+
+        .price {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.4rem;
+            color: var(--pink-dark);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .btn-add {
+            background-color: var(--pink-coquette);
+            border: 2px solid var(--pink-dark);
+            color: var(--text-color);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0px var(--pink-dark);
+        }
+
+        .btn-add:hover {
+            background-color: var(--pink-dark);
+            color: white;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0px var(--pink-dark);
+        }
+
+        .btn-add:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* --- INTERACTIVE CART PANEL --- */
+        .cart-panel {
+            background: white;
+            border: 3px solid var(--pink-coquette);
+            border-radius: 25px;
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 140px;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.2);
+        }
+
+        .cart-title {
+            border-bottom: 2px dashed var(--pink-coquette);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-items {
+            list-style: none;
+            max-height: 250px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #F5F5F5;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: #E57373;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .cart-summary {
+            background: var(--pink-light);
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .promo-status {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--pink-coquette);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .status-unlocked {
+            color: #4CAF50;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .status-locked {
+            color: #888;
+        }
+
+        /* --- FUN INTERACTION EFFECTS --- */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.5rem;
+            animation: floatUp 0.8s forwards ease-out;
+            z-index: 999;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -150%) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <h1>Happy Pibble 🐾🎀</h1>
+        </div>
+        <p class="subtitle">Pastelitos Aesthetic & Deliciosos para los Reyes del Hogar ✨</p>
+    </header>
+
+    <div class="promo-banner" id="promoBanner">
+        <span class="promo-badge">¡PROMO COQUETTE PARTY! 🎁</span>
+        <h3>Si compras <strong>3 pasteles o más</strong>, ¡obtienes un <strong>50% de descuento</strong> en nuestro servicio de decoración para la fiesta de tu mejor amigo! 🎈🐾</h3>
+    </div>
+
+    <div class="container">
+        
+        <main>
+            <h2 class="menu-title">🍰 Diseños Exclusivos</h2>
+            <div class="cake-grid" id="cakeGrid">
+                </div>
+        </main>
+
+        <aside class="cart-panel">
+            <h3 class="cart-title">Tu Pedido <span>🛒</span></h3>
+            <ul class="cart-items" id="cartItems">
+                <p style="text-align: center; color: #aaa; font-style: italic;" id="emptyCartText">El carrito está vacío 🐶</p>
+            </ul>
+            
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal Pasteles:</span>
+                    <span id="subtotalPrice">$0.00</span>
+                </div>
+                <div class="promo-status" id="promoStatus">
+                    <span class="status-locked">❌ Agrega pasteles para activar el beneficio de fiesta.</span>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <script>
+        // Datos de los pasteles (Nombres de perritos, ingredientes y precios)
+        const cakes = [
+            { id: 1, name: "El Max Red Velvet", icon: "🎂", ingredients: "Hígado de res premium, betabel orgánico, avena y cobertura de yogurt griego.", price: 15.50 },
+            { id: 2, name: "La Luna Daisy", icon: "🧁", ingredients: "Salmón fresco, puré de camote dulce, harina de coco y decoraciones de manzana.", price: 18.00 },
+            { id: 3, name: "Coco Marshmallow", icon: "🍰", ingredients: "Pechuga de pollo, plátano, mantequilla de maní natural (sin xilitol) y chispas de algarroba.", price: 14.99 },
+            { id: 4, name: "Toby Berry Sparkle", icon: "🍥", ingredients: "Carne de pavo magra, puré de calabaza, avena y topping de fresas frescas.", price: 16.50 },
+            { id: 5, name: "Rocky Matcha Vibe", icon: "🥮", ingredients: "Cerdo picado finamente, manzanas crujientes, un toque de espinaca orgánica y chía.", price: 17.25 },
+            { id: 6, name: "Bella Bow Cake", icon: "💝", ingredients: "Zanahoria rallada, harina de arroz, miel de abeja natural, y crema de queso sin lactosa.", price: 15.00 }
+        ];
+
+        let cart = [];
+
+        // Renderizar el catálogo en la página
+        const cakeGrid = document.getElementById('cakeGrid');
+        
+        function displayCakes() {
+            cakeGrid.innerHTML = '';
+            cakes.forEach(cake => {
+                const card = document.createElement('div');
+                card.className = 'cake-card';
+                card.innerHTML = `
+                    <span class="cake-icon">${cake.icon}</span>
+                    <h3 class="cake-name">${cake.name}</h3>
+                    <p class="ingredients"><strong>Ingredientes:</strong> ${cake.ingredients}</p>
+                    <span class="price">$${cake.price.toFixed(2)}</span>
+                    <button class="btn-add" onclick="addToCart(${cake.id}, event)">Agregar al Carrito ✨</button>
+                `;
+                cakeGrid.appendChild(card);
+            });
+        }
+
+        // Agregar elementos al carrito con efecto visual divertido
+        function addToCart(id, event) {
+            const cake = cakes.find(c => c.id === id);
+            cart.push(cake);
+            
+            // Efecto de brillos e íconos flotantes al hacer clic (Interacción Coquette/Divertida)
+            createSparkleEffect(event.clientX, event.clientY);
+            
+            updateCart();
+        }
+
+        // Eliminar del carrito
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Actualizar el estado del carrito y calcular la promoción
+        function updateCart() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const emptyCartText = document.getElementById('emptyCartText');
+            const subtotalPrice = document.getElementById('subtotalPrice');
+            const promoStatus = document.getElementById('promoStatus');
+            
+            // Resetear lista
+            cartItemsContainer.innerHTML = '';
+            
+            if(cart.length === 0) {
+                cartItemsContainer.appendChild(emptyCartText);
+                subtotalPrice.innerText = "$0.00";
+                promoStatus.innerHTML = '<span class="status-locked">❌ Agrega pasteles para activar el beneficio de fiesta.</span>';
+                return;
+            }
+
+            // Renderizar elementos actuales
+            let total = 0;
+            cart.forEach((cake, index) => {
+                total += cake.price;
+                const li = document.createElement('li');
+                li.className = 'cart-item';
+                li.innerHTML = `
+                    <span>🎀 ${cake.name}</span>
+                    <div>
+                        <span>$${cake.price.toFixed(2)}</span>
+                        <button class="btn-remove" onclick="removeFromCart(${index})">❌</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(li);
+            });
+
+            subtotalPrice.innerText = `$${total.toFixed(2)}`;
+
+            // Lógica Dinámica de la Promoción (3 o más pasteles)
+            const cakeCount = cart.length;
+            if (cakeCount >= 3) {
+                promoStatus.innerHTML = `
+                    <div class="status-unlocked">
+                        🎉 <strong>¡PROMO ACTIVADA!</strong> 🎀<br>
+                        ¡Has desbloqueado el <strong>50% de DESCUENTO</strong> para la decoración de la fiesta de tu mascota! 🥳🐾
+                    </div>
+                `;
+                document.getElementById('promoBanner').style.backgroundColor = '#C2F0C2'; // Cambia el banner a verde clarito festivo
+                document.getElementById('promoBanner').style.borderColor = '#4CAF50';
+            } else {
+                const missing = 3 - cakeCount;
+                promoStatus.innerHTML = `
+                    <span class="status-locked">
+                        ✨ ¡Agrega <strong>${missing} pastel${missing > 1 ? 'es' : ''} más</strong> para desbloquear el 50% de desc. en Decoración de Fiesta! 🎈
+                    </span>
+                `;
+                document.getElementById('promoBanner').style.backgroundColor = 'var(--accent-soft)';
+                document.getElementById('promoBanner').style.borderColor = '#B39DDB';
+            }
+        }
+
+        // Función interactiva: Generador de chispas y lazos voladores al presionar botones
+        function createSparkleEffect(x, y) {
+            const elements = ['✨', '🎀', '🐾', '🍰', '💖'];
+            for (let i = 0; i < 6; i++) {
+                const particle = document.createElement('span');
+                particle.className = 'sparkle';
+                particle.innerText = elements[Math.floor(Math.random() * elements.length)];
+                
+                // Posición aleatoria alrededor del clic
+                particle.style.left = `${x + (Math.random() - 0.5) * 40}px`;
+                particle.style.top = `${y + (Math.random() - 0.5) * 40}px`;
+                
+                document.body.appendChild(particle);
+                
+                // Remover después de que termine la animación
+                setTimeout(() => {
+                    particle.remove();
+                }, 800);
+            }
+        }
+
+        // Iniciar la página cargando los pasteles
+        displayCakes();
+    </script>
+</body>
+</html>
